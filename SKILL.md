@@ -33,6 +33,10 @@ Meeting Archive Manager 帮你：
         → base +record-upsert 写入归档表
 ```
 
+## Primary Key
+
+**妙记链接是必填字段。** 没有妙记链接的会议不进表——没留下记录的会议不值得归档。其他字段尽量补全，可以后续从妙记文档中提取。
+
 ## 命令
 
 ### Step 1：搜索历史会议
@@ -70,16 +74,14 @@ lark-cli base +table-create \
   --base-token <base_token> \
   --name "会议归档" \
   --fields '[
-    {"type":"datetime","name":"会议日期","style":{"format":"yyyy-MM-dd"}},
-    {"type":"text","name":"会议主题"},
+    {"type":"text","name":"妙记链接"},
+    {"type":"text","name":"直播主题"},
+    {"type":"text","name":"直播日期"},
     {"type":"text","name":"板块"},
     {"type":"text","name":"主要嘉宾"},
-    {"type":"text","name":"内容摘要"},
-    {"type":"text","name":"回放链接"},
     {"type":"text","name":"文字稿链接"},
-    {"type":"text","name":"智能纪要链接"},
-    {"type":"text","name":"时长"},
-    {"type":"text","name":"组织者"}
+    {"type":"text","name":"回放链接"},
+    {"type":"text","name":"内容摘要"}
   ]'
 
 # 写入归档记录
